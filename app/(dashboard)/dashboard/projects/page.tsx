@@ -45,6 +45,12 @@ const statusColors = {
   archived: "bg-muted-foreground",
 }
 
+const statusLabels: Record<string, string> = {
+  active: "Активный",
+  paused: "Приостановлен",
+  archived: "Архивный",
+}
+
 export default function ProjectsPage() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
 
@@ -53,40 +59,40 @@ export default function ProjectsPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Проекты</h1>
           <p className="text-muted-foreground">
-            Manage your startup workspaces and team projects
+            Управляйте рабочими пространствами и командными проектами
           </p>
         </div>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button className="glow">
               <Plus className="mr-2 h-4 w-4" />
-              New Project
+              Новый проект
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Project</DialogTitle>
+              <DialogTitle>Создать новый проект</DialogTitle>
               <DialogDescription>
-                Set up a new workspace for your team
+                Настройте новое рабочее пространство для команды
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div>
-                <Label htmlFor="project-name">Project Name</Label>
-                <Input id="project-name" placeholder="e.g., Climate Research" className="mt-2" />
+                <Label htmlFor="project-name">Название проекта</Label>
+                <Input id="project-name" placeholder="Например, Климатические исследования" className="mt-2" />
               </div>
               <div>
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">Описание</Label>
                 <Textarea 
                   id="description" 
-                  placeholder="Describe your project..." 
+                  placeholder="Опишите ваш проект..." 
                   className="mt-2" 
                 />
               </div>
               <div>
-                <Label htmlFor="budget">Monthly Budget ($)</Label>
+                <Label htmlFor="budget">Бюджет (₽)</Label>
                 <Input 
                   id="budget" 
                   type="number" 
@@ -97,10 +103,10 @@ export default function ProjectsPage() {
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
-                Cancel
+                Отмена
               </Button>
               <Button onClick={() => setIsCreateDialogOpen(false)}>
-                Create Project
+                Создать
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -113,7 +119,7 @@ export default function ProjectsPage() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <FolderKanban className="h-4 w-4" />
-              Total Projects
+              Всего проектов
             </div>
             <div className="text-2xl font-bold">{projects.length}</div>
           </CardContent>
@@ -122,7 +128,7 @@ export default function ProjectsPage() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-success">
               <Play className="h-4 w-4" />
-              Active
+              Активные проекты
             </div>
             <div className="text-2xl font-bold text-success">
               {projects.filter((p) => p.status === "active").length}
@@ -133,7 +139,7 @@ export default function ProjectsPage() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Monitor className="h-4 w-4" />
-              Total Devices
+              Всего устройств
             </div>
             <div className="text-2xl font-bold">
               {projects.reduce((sum, p) => sum + p.devices, 0)}
@@ -144,10 +150,10 @@ export default function ProjectsPage() {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <DollarSign className="h-4 w-4" />
-              Total Budget
+              Общий бюджет
             </div>
             <div className="text-2xl font-bold">
-              ${projects.reduce((sum, p) => sum + p.budget, 0).toLocaleString()}
+              {projects.reduce((sum, p) => sum + p.budget, 0).toLocaleString("ru-RU")} ₽
             </div>
           </CardContent>
         </Card>
@@ -177,8 +183,8 @@ export default function ProjectsPage() {
                           statusColors[project.status as keyof typeof statusColors]
                         )}
                       />
-                      <span className="text-xs text-muted-foreground capitalize">
-                        {project.status}
+                      <span className="text-xs text-muted-foreground">
+                        {statusLabels[project.status] || project.status}
                       </span>
                     </div>
                   </div>
@@ -194,23 +200,23 @@ export default function ProjectsPage() {
                       {project.status === "active" ? (
                         <>
                           <Pause className="mr-2 h-4 w-4" />
-                          Pause
+                          Пауза
                         </>
                       ) : (
                         <>
                           <Play className="mr-2 h-4 w-4" />
-                          Resume
+                          Возобновить
                         </>
                       )}
                     </DropdownMenuItem>
                     <DropdownMenuItem>
                       <Settings className="mr-2 h-4 w-4" />
-                      Settings
+                      Настройки
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem className="text-destructive">
                       <Trash2 className="mr-2 h-4 w-4" />
-                      Archive
+                      Архивировать
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -222,31 +228,31 @@ export default function ProjectsPage() {
                       <Users className="h-4 w-4 text-muted-foreground" />
                       <span className="font-medium">{project.members}</span>
                     </div>
-                    <div className="text-xs text-muted-foreground">Members</div>
+                    <div className="text-xs text-muted-foreground">Участников</div>
                   </div>
                   <div className="rounded-lg bg-secondary/50 p-3">
                     <div className="flex items-center justify-center gap-1 text-sm">
                       <Monitor className="h-4 w-4 text-muted-foreground" />
                       <span className="font-medium">{project.devices}</span>
                     </div>
-                    <div className="text-xs text-muted-foreground">Devices</div>
+                    <div className="text-xs text-muted-foreground">Устройств</div>
                   </div>
                   <div className="rounded-lg bg-secondary/50 p-3">
                     <div className="flex items-center justify-center gap-1 text-sm">
                       <DollarSign className="h-4 w-4 text-muted-foreground" />
                       <span className="font-medium">
-                        ${(project.budget / 1000).toFixed(0)}K
+                        {Math.round(project.budget / 1000)}K ₽
                       </span>
                     </div>
-                    <div className="text-xs text-muted-foreground">Budget</div>
+                    <div className="text-xs text-muted-foreground">Бюджет</div>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-sm mb-2">
-                    <span className="text-muted-foreground">Budget Usage</span>
+                    <span className="text-muted-foreground">Использовано бюджета</span>
                     <span>
-                      ${project.spent.toLocaleString()} / ${project.budget.toLocaleString()}
+                      {project.spent.toLocaleString("ru-RU")} ₽ / {project.budget.toLocaleString("ru-RU")} ₽
                     </span>
                   </div>
                   <Progress 

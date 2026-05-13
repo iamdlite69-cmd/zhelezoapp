@@ -131,8 +131,8 @@ export function Hero() {
                   <div className="grid grid-cols-3 gap-3">
                     {[
                       { label: "Устройств", value: "12.8K" },
-                      { label: "AI Агентов", value: "342" },
-                      { label: "Аптайм", value: "99.97%" },
+                      { label: "AI агентов", value: "342" },
+                      { label: "Подключений", value: "1.2K" },
                     ].map((stat) => (
                       <div
                         key={stat.label}
@@ -171,9 +171,9 @@ export function Hero() {
                   {/* Device List Preview */}
                   <div className="space-y-2">
                     {[
-                      { name: "GPU Кластер Альфа", status: "online" },
-                      { name: "Граничный узел СПб", status: "online" },
-                      { name: "IoT Шлюз Казань", status: "warning" },
+                      { name: "Агродрон DJI Matrice", status: "online" },
+                      { name: "Полевой планшет Panasonic", status: "online" },
+                      { name: "Биосканер NanoLab", status: "warning" },
                     ].map((device) => (
                       <div
                         key={device.name}

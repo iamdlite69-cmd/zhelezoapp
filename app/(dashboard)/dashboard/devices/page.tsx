@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "@/lib/use-i18n"
 import { motion } from "framer-motion"
 import { 
   Search, 
@@ -62,6 +63,7 @@ const statusColors = {
 }
 
 export default function DevicesPage() {
+  const t = useTranslations()
   const [searchQuery, setSearchQuery] = useState("")
   const [statusFilter, setStatusFilter] = useState("all")
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
@@ -84,35 +86,35 @@ export default function DevicesPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Device Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t.devices.title}</h1>
           <p className="text-muted-foreground">
-            Monitor and manage your connected devices
+            {t.devices.description}
           </p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button className="glow">
               <Plus className="mr-2 h-4 w-4" />
-              Add Device
+              {t.devices.addDevice}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New Device</DialogTitle>
+              <DialogTitle>{t.devices.addNewDevice}</DialogTitle>
               <DialogDescription>
-                Register a new device to your fleet
+                {t.devices.addDeviceDescription}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div>
-                <Label htmlFor="device-name">Device Name</Label>
-                <Input id="device-name" placeholder="e.g., GPU Cluster Beta" className="mt-2" />
+                <Label htmlFor="device-name">{t.devices.deviceName}</Label>
+                <Input id="device-name" placeholder="e.g., GPU Кластер Альфа" className="mt-2" />
               </div>
               <div>
-                <Label htmlFor="device-type">Device Type</Label>
+                <Label htmlFor="device-type">{t.devices.deviceType}</Label>
                 <Select>
                   <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder={t.devices.searchPlaceholder} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="compute">Compute</SelectItem>
@@ -124,27 +126,27 @@ export default function DevicesPage() {
                 </Select>
               </div>
               <div>
-                <Label htmlFor="location">Location</Label>
+                <Label htmlFor="location">{t.devices.location}</Label>
                 <Select>
                   <SelectTrigger className="mt-2">
-                    <SelectValue placeholder="Select location" />
+                    <SelectValue placeholder={t.devices.searchPlaceholder} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="us-west">US-West</SelectItem>
-                    <SelectItem value="us-east">US-East</SelectItem>
-                    <SelectItem value="eu-central">EU-Central</SelectItem>
-                    <SelectItem value="eu-west">EU-West</SelectItem>
-                    <SelectItem value="asia-pacific">Asia-Pacific</SelectItem>
+                    <SelectItem value="moscow">Москва</SelectItem>
+                    <SelectItem value="spb">Санкт-Петербург</SelectItem>
+                    <SelectItem value="kazan">Казань</SelectItem>
+                    <SelectItem value="novosibirsk">Новосибирск</SelectItem>
+                    <SelectItem value="ekaterinburg">Екатеринбург</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
-                Cancel
+                {t.devices.cancel}
               </Button>
               <Button onClick={() => setIsAddDialogOpen(false)}>
-                Add Device
+                {t.devices.addNewDevice}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -154,10 +156,10 @@ export default function DevicesPage() {
       {/* Stats Overview */}
       <div className="grid gap-4 sm:grid-cols-4">
         {[
-          { label: "Total Devices", value: stats.total, color: "text-foreground" },
-          { label: "Online", value: stats.online, color: "text-success" },
-          { label: "Offline", value: stats.offline, color: "text-destructive" },
-          { label: "Warnings", value: stats.warning, color: "text-warning" },
+          { label: "Всего устройств", value: stats.total, color: "text-foreground" },
+          { label: "Онлайн", value: stats.online, color: "text-success" },
+          { label: "Офлайн", value: stats.offline, color: "text-destructive" },
+          { label: "Предупреждения", value: stats.warning, color: "text-warning" },
         ].map((stat) => (
           <Card key={stat.label}>
             <CardContent className="p-4">
@@ -175,7 +177,7 @@ export default function DevicesPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search devices..."
+                placeholder={t.devices.searchPlaceholder}
                 className="pl-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -187,10 +189,10 @@ export default function DevicesPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="online">Online</SelectItem>
-                <SelectItem value="offline">Offline</SelectItem>
-                <SelectItem value="warning">Warning</SelectItem>
+                <SelectItem value="all">{t.devices.allStatus}</SelectItem>
+                <SelectItem value="online">{t.devices.online}</SelectItem>
+                <SelectItem value="offline">{t.devices.offline}</SelectItem>
+                <SelectItem value="warning">{t.devices.warning}</SelectItem>
               </SelectContent>
             </Select>
           </div>

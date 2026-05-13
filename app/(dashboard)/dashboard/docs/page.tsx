@@ -30,40 +30,40 @@ export default function DocsPage() {
 
   const docCategories = [
     { 
-      title: "Getting Started", 
+      title: "Начало работы", 
       icon: Zap, 
-      description: "Quick start guides and tutorials",
-      articles: ["Platform Overview", "First Device Setup", "Quick Start Guide", "Authentication"]
+      description: "Пошаговые инструкции и быстрый старт",
+      articles: ["Обзор платформы", "Подключение первого устройства", "Краткое руководство", "Аутентификация"]
     },
     { 
-      title: "Device Management", 
+      title: "Управление оборудованием", 
       icon: Cpu, 
-      description: "Connect and manage hardware",
-      articles: ["Device Registration", "Firmware Updates", "Health Monitoring", "Grouping & Tags"]
+      description: "Подключение и управление физическим парком",
+      articles: ["Регистрация устройства", "Обновление ПО", "Мониторинг состояния", "Группы и метки"]
     },
     { 
-      title: "AI Agents", 
+      title: "AI агенты", 
       icon: Network, 
-      description: "Deploy and configure AI agents",
-      articles: ["Agent Types", "Deployment Guide", "Custom Training", "Performance Tuning"]
+      description: "Развертывание и настройка AI агентов",
+      articles: ["Типы агентов", "Мастер развертывания", "Обучение моделей", "Настройка производительности"]
     },
     { 
-      title: "API Reference", 
+      title: "API", 
       icon: Code, 
-      description: "Complete API documentation",
-      articles: ["Authentication", "Devices API", "Agents API", "Webhooks", "Rate Limits"]
+      description: "Полная документация API",
+      articles: ["Аутентификация", "API устройств", "API агентов", "Webhooks", "Ограничения" ]
     },
     { 
-      title: "Infrastructure", 
+      title: "Инфраструктура", 
       icon: Network, 
-      description: "Clusters and compute resources",
-      articles: ["Cluster Setup", "GPU Management", "Scaling", "High Availability"]
+      description: "Физические активы и вычислительные ресурсы",
+      articles: ["Настройка узла", "Управление GPU", "Масштабирование", "Высокая доступность"]
     },
     { 
-      title: "Security", 
+      title: "Безопасность", 
       icon: Shield, 
-      description: "Security best practices",
-      articles: ["Data Encryption", "Access Control", "Audit Logs", "Compliance"]
+      description: "Рекомендации по безопасности",
+      articles: ["Шифрование данных", "Контроль доступа", "Аудит логов", "Соответствие"]
     }
   ]
 
@@ -87,7 +87,7 @@ const device = await client.devices.get('dev_abc123');
 
 // Update device configuration
 await client.devices.update('dev_abc123', {
-  name: 'GPU Cluster Alpha',
+  name: 'GPU Кластер Альфа',
   tags: ['production', 'ml-training'],
 });`,
     agents: `// Deploy an AI agent
@@ -107,8 +107,8 @@ const status = await agent.getStatus();`
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">Documentation</h1>
-        <p className="text-muted-foreground">Comprehensive guides and API reference for ZHELEZOAPP</p>
+        <h1 className="text-2xl font-semibold text-foreground">Документация</h1>
+        <p className="text-muted-foreground">Пошаговые руководства и справочник API для Железоапп</p>
       </div>
 
       {/* Search */}
@@ -118,7 +118,7 @@ const status = await agent.getStatus();`
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input 
-                placeholder="Search documentation..." 
+                placeholder="Искать документацию..." 
                 className="pl-10 h-12 bg-background/80"
               />
             </div>
@@ -161,8 +161,8 @@ const status = await agent.getStatus();`
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>API Quick Start</CardTitle>
-              <CardDescription>Get up and running with the ZHELEZOAPP SDK</CardDescription>
+              <CardTitle>Быстрый старт API</CardTitle>
+              <CardDescription>Начните работу с SDK Железоапп</CardDescription>
             </div>
             <Badge variant="outline">v2.4.0</Badge>
           </div>
@@ -170,7 +170,7 @@ const status = await agent.getStatus();`
         <CardContent className="space-y-6">
           {/* Installation */}
           <div>
-            <h3 className="font-medium mb-2">Installation</h3>
+            <h3 className="font-medium mb-2">Установка</h3>
             <div className="relative">
               <pre className="bg-muted/50 p-4 rounded-lg overflow-x-auto text-sm">
                 <code>npm install @zhelezo/sdk</code>
@@ -188,7 +188,7 @@ const status = await agent.getStatus();`
 
           {/* Authentication */}
           <div>
-            <h3 className="font-medium mb-2">Authentication</h3>
+            <h3 className="font-medium mb-2">Аутентификация</h3>
             <div className="relative">
               <pre className="bg-muted/50 p-4 rounded-lg overflow-x-auto text-sm">
                 <code className="text-muted-foreground">{codeExamples.auth}</code>
@@ -206,7 +206,7 @@ const status = await agent.getStatus();`
 
           {/* Device Management */}
           <div>
-            <h3 className="font-medium mb-2">Device Management</h3>
+            <h3 className="font-medium mb-2">Управление устройствами</h3>
             <div className="relative">
               <pre className="bg-muted/50 p-4 rounded-lg overflow-x-auto text-sm">
                 <code className="text-muted-foreground">{codeExamples.devices}</code>
@@ -224,7 +224,7 @@ const status = await agent.getStatus();`
 
           {/* AI Agents */}
           <div>
-            <h3 className="font-medium mb-2">AI Agent Deployment</h3>
+            <h3 className="font-medium mb-2">Развертывание AI агента</h3>
             <div className="relative">
               <pre className="bg-muted/50 p-4 rounded-lg overflow-x-auto text-sm">
                 <code className="text-muted-foreground">{codeExamples.agents}</code>
@@ -243,11 +243,11 @@ const status = await agent.getStatus();`
           <div className="flex gap-4">
             <Button>
               <Book className="mr-2 h-4 w-4" />
-              Full API Reference
+              Полный справочник API
             </Button>
             <Button variant="outline">
               <ExternalLink className="mr-2 h-4 w-4" />
-              View on GitHub
+              Посмотреть на GitHub
             </Button>
           </div>
         </CardContent>
@@ -256,18 +256,18 @@ const status = await agent.getStatus();`
       {/* Popular Articles */}
       <Card className="border-border/50 bg-card/50">
         <CardHeader>
-          <CardTitle>Popular Articles</CardTitle>
-          <CardDescription>Most viewed documentation pages</CardDescription>
+          <CardTitle>Популярные статьи</CardTitle>
+          <CardDescription>Наиболее просматриваемые страницы документации</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              { title: "Setting up your first GPU cluster", views: "12.4k views", category: "Infrastructure" },
-              { title: "Deploying predictive maintenance agents", views: "8.2k views", category: "AI Agents" },
-              { title: "Webhook configuration guide", views: "6.7k views", category: "API" },
-              { title: "Best practices for device monitoring", views: "5.9k views", category: "Devices" },
-              { title: "Understanding usage-based billing", views: "5.1k views", category: "Billing" },
-              { title: "Security and compliance overview", views: "4.8k views", category: "Security" }
+              { title: "Настройка первого GPU узла", views: "12.4k просмотров", category: "Инфраструктура" },
+              { title: "Развертывание агентов предиктивного обслуживания", views: "8.2k просмотров", category: "AI агенты" },
+              { title: "Настройка Webhook", views: "6.7k просмотров", category: "API" },
+              { title: "Лучшие практики мониторинга устройств", views: "5.9k просмотров", category: "Устройства" },
+              { title: "Понимание биллинга по использованию", views: "5.1k просмотров", category: "Биллинг" },
+              { title: "Обзор безопасности и соответствия", views: "4.8k просмотров", category: "Безопасность" }
             ].map((article, index) => (
               <div key={index} className="flex items-center justify-between p-4 rounded-lg border border-border/50 bg-muted/20 hover:bg-muted/40 transition-colors cursor-pointer">
                 <div>

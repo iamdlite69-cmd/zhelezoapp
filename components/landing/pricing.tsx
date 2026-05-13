@@ -61,9 +61,9 @@ export function Pricing() {
 
               <div className="mb-6">
                 {plan.price !== null ? (
-                  <div className="flex items-baseline">
-                    <span className="text-4xl font-bold">{plan.price.toLocaleString('ru-RU')}</span>
-                    <span className="ml-2 text-muted-foreground">₽/мес</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-bold">{plan.price.toLocaleString('ru-RU')} ₽</span>
+                    <span className="text-muted-foreground">по плану</span>
                   </div>
                 ) : (
                   <div className="text-4xl font-bold">По запросу</div>

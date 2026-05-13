@@ -51,7 +51,6 @@ export default function MarketplacePage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [typeFilter, setTypeFilter] = useState("all")
   const [selectedItem, setSelectedItem] = useState<typeof marketplaceItems[0] | null>(null)
-  const [rentDuration, setRentDuration] = useState("1")
 
   const filteredItems = marketplaceItems.filter((item) => {
     const matchesSearch = localize(item.name, locale).toLowerCase().includes(searchQuery.toLowerCase())
@@ -193,30 +192,10 @@ export default function MarketplacePage() {
                 </div>
               </div>
               
-              <div>
-                <Label>{t.marketplacePage.rentalDuration}</Label>
-                <Select value={rentDuration} onValueChange={setRentDuration}>
-                  <SelectTrigger className="mt-2">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">1 {t.marketplacePage.hoursLabel}</SelectItem>
-                    <SelectItem value="4">4 {t.marketplacePage.hoursLabel}</SelectItem>
-                    <SelectItem value="8">8 {t.marketplacePage.hoursLabel}</SelectItem>
-                    <SelectItem value="24">24 {t.marketplacePage.hoursLabel}</SelectItem>
-                    <SelectItem value="168">1 week</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
               <div className="rounded-lg border border-border p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">{t.marketplacePage.unitPrice}</span>
                   <span>{selectedItem.price.toLocaleString("ru-RU")} ₽</span>
-                </div>
-                <div className="flex items-center justify-between mt-2">
-                  <span className="text-muted-foreground">{t.marketplacePage.duration}</span>
-                  <span>{rentDuration} {t.marketplacePage.hoursLabel}</span>
                 </div>
                 <div className="border-t border-border my-3" />
                 <div className="flex items-center justify-between font-medium">

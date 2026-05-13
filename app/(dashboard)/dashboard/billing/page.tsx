@@ -18,10 +18,10 @@ import { useTranslations, useLocale, localize } from "@/lib/use-i18n"
 const currentPlan = pricingPlans[1] // Professional
 
 const usageSummary = {
-  compute: { used: 156, limit: 200, unit: "hours" },
-  storage: { used: 450, limit: 1000, unit: "GB" },
-  bandwidth: { used: 2.4, limit: 5, unit: "TB" },
-  aiAgents: { used: 18, limit: 25, unit: "agents" },
+  insurance: { label: "Страхование", used: 156, limit: 200, unit: "ед." },
+  devices: { label: "Устройства", used: 450, limit: 1000, unit: "шт." },
+  maintenance: { label: "Обслуживание", used: 2.4, limit: 5, unit: "выезда" },
+  aiAgents: { label: "AI агенты", used: 18, limit: 25, unit: "агента" },
 }
 
 export default function BillingPage() {
@@ -61,15 +61,21 @@ export default function BillingPage() {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-bold">${currentPlan.price}</span>
-                <span className="text-muted-foreground">/month</span>
+                {currentPlan.price !== null ? (
+                  <>
+                    <span className="text-4xl font-bold">{currentPlan.price.toLocaleString("ru-RU")} ₽</span>
+                    <span className="text-muted-foreground">по плану</span>
+                  </>
+                ) : (
+                  <span className="text-4xl font-bold">По запросу</span>
+                )}
               </div>
               
               <div className="grid gap-4 sm:grid-cols-2">
                 {Object.entries(usageSummary).map(([key, usage]) => (
                   <div key={key} className="rounded-lg border border-border p-4">
                     <div className="flex justify-between text-sm mb-2">
-                      <span className="text-muted-foreground capitalize">{key}</span>
+                      <span className="text-muted-foreground">{usage.label}</span>
                       <span>{usage.used} / {usage.limit} {usage.unit}</span>
                     </div>
                     <Progress value={(usage.used / usage.limit) * 100} className="h-2" />
@@ -127,7 +133,7 @@ export default function BillingPage() {
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <div className="font-medium">${invoice.amount.toFixed(2)}</div>
+                        <div className="font-medium">{invoice.amount.toLocaleString("ru-RU")} ₽</div>
                         <div className={cn(
                           "text-sm capitalize",
                           invoice.status === "paid" ? "text-success" : "text-warning"
@@ -154,7 +160,7 @@ export default function BillingPage() {
               <CardTitle className="text-base">{t.billing.nextInvoice}</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">$5,240.00</div>
+              <div className="text-3xl font-bold">5 240 ₽</div>
               <p className="text-sm text-muted-foreground mt-1">
                 {new Date("2024-05-01").toLocaleDateString(locale, {
                   year: "numeric",
